@@ -4,7 +4,7 @@ API REST para gerenciamento de anotações, desenvolvida utilizando **Node.js pu
 
 O projeto foi criado com o objetivo de praticar os fundamentos do desenvolvimento Back-end, compreender o funcionamento do protocolo HTTP e implementar operações CRUD (Create, Read, Update e Delete).
 
-Atualmente, a API utiliza um array em memória para armazenar as anotações. A integração com **PostgreSQL** está em desenvolvimento para implementar persistência de dados.
+As rotas consultam o PostgreSQL por meio de `pg`. A configuração local do banco é necessária para executar as operações.
 
 ## 🚀 Tecnologias utilizadas
 
@@ -51,7 +51,7 @@ O arquivo `.env` contém informações sensíveis e não deve ser enviado ao Git
 ### 1. Clone o repositório
 
 ```bash
-git clone URL_DO_SEU_REPOSITORIO
+git clone https://github.com/kamoura-i/notes-api-nodejs.git
 ```
 
 ### 2. Acesse a pasta
@@ -78,7 +78,7 @@ A API estará disponível em:
 http://localhost:3000
 ```
 
-**Observação:** nesta versão, as rotas ainda utilizam armazenamento em memória. A conexão com PostgreSQL está sendo implementada separadamente.
+**Configuração:** crie o banco `notes_db`, a tabela abaixo e o usuário `notes_app` com acesso à tabela. Defina `DB_PASSWORD` no ambiente antes de iniciar. O código lê essa variável de `process.env`.
 
 ## 📌 Exemplo de requisição
 
@@ -99,7 +99,7 @@ Corpo da requisição:
 
 **GET** `/notes`
 
-Retorna as anotações armazenadas durante a execução do servidor.
+Retorna as anotações consultadas no banco.
 
 ### Atualizar uma anotação
 
@@ -125,9 +125,9 @@ CREATE TABLE notes (
 );
 ```
 
-O banco será utilizado para substituir o armazenamento temporário em memória.
+As consultas das rotas utilizam essa tabela.
 
-**Status:** integração em desenvolvimento.
+**Limitação atual:** a rota PATCH utiliza `dados.id` do corpo na consulta SQL. A correção para usar o ID da URL ainda está pendente.
 
 ## 📚 Aprendizados
 
@@ -145,8 +145,7 @@ Durante o desenvolvimento deste projeto, foram praticados:
 
 ## 🔄 Próximas melhorias
 
-- [ ] Finalizar a integração com PostgreSQL.
-- [ ] Substituir o array por consultas SQL.
+- [ ] Corrigir a origem do ID na rota PATCH.
 - [ ] Implementar validação dos dados recebidos.
 - [ ] Melhorar o tratamento de erros e respostas HTTP.
 - [ ] Adicionar testes automatizados.
